@@ -2016,6 +2016,43 @@ html.dark .qx{border-color:#e9e9e4}
 .pz.got .pza::before{content:'✓';position:absolute;top:12px;right:12px;z-index:3;width:30px;height:30px;border-radius:50%;background:var(--yel);color:#0A0A0A;display:grid;place-items:center;font-weight:800;box-shadow:0 4px 12px rgba(0,0,0,.25)}
 html.dark .pz{background:#141417}
 @media(prefers-reduced-motion:reduce){.pz{opacity:1;transform:none}.pza::after,.pzfl,.pzsp,.snow,.pzph,.hofbar i::after{animation:none!important}.snow{display:none}}
+
+/* пьедестал */
+.podium{gap:10px;align-items:end}
+.pod{gap:6px}
+.pod .pdn{font-size:16px;line-height:1.2;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pdv{font:400 20px/1 'Days One',sans-serif;color:#fff;letter-spacing:-.01em;margin-bottom:6px}
+.pdv small{font:600 12px/1 Geist,sans-serif;color:#B9B9B2;letter-spacing:0}
+.pbar{justify-content:space-between!important;padding:14px 8px 12px!important;gap:6px!important;position:relative}
+.pbar.pd1{height:200px}.pbar.pd2{height:160px}.pbar.pd3{height:128px}
+.pbar .pdp{font:400 76px/.9 'Days One',sans-serif!important;letter-spacing:-.04em;margin-top:6px}
+.pbar.pd2 .pdp,.pbar.pd3 .pdp{font-size:58px!important}
+.pbar.pd2 .pdp{color:#D3D5DC}.pbar.pd3 .pdp{color:#E0A06A}
+.pbar .pdz{font:700 15px/1 Geist,sans-serif!important;opacity:1!important;background:rgba(255,255,255,.1);color:#fff;border-radius:99px;padding:8px 12px;white-space:nowrap}
+.pbar.pd1 .pdz{background:#0A0A0A;color:#FFD60A}
+.pbar.pd1{box-shadow:0 0 0 1px rgba(255,214,10,.4),0 20px 50px -14px rgba(255,214,10,.55)}
+@media(max-width:600px){.podium{gap:6px}.pod .pdn{font-size:14px}.pdv{font-size:16px}.pbar.pd1{height:160px}.pbar.pd2{height:126px}.pbar.pd3{height:104px}.pbar .pdp{font-size:56px!important}.pbar.pd2 .pdp,.pbar.pd3 .pdp{font-size:44px!important}.pbar .pdz{font-size:12.5px!important;padding:6px 8px}}
+/* видео дня */
+.vod{grid-column:1/-1;display:flex;gap:18px;padding:14px;border-radius:26px;background:var(--bg);border:1.5px solid var(--line);align-items:stretch}
+.vodc{position:relative;flex:none;width:168px;aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:#000;padding:0;border:0;cursor:pointer}
+.vodc img{width:100%;height:100%;object-fit:cover;display:block;animation:vodkb 14s ease-in-out infinite alternate}
+@keyframes vodkb{0%{transform:scale(1.02)}100%{transform:scale(1.14) translateY(-3%)}}
+.vodpl{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;background:rgba(255,255,255,.9);color:#0A0A0A;display:grid;place-items:center;padding-left:3px;box-shadow:0 6px 20px rgba(0,0,0,.35);animation:vodpu 2.2s ease-in-out infinite}
+@keyframes vodpu{0%,100%{box-shadow:0 6px 20px rgba(0,0,0,.35),0 0 0 0 rgba(255,255,255,.55)}60%{box-shadow:0 6px 20px rgba(0,0,0,.35),0 0 0 14px rgba(255,255,255,0)}}
+.vodvw{position:absolute;left:8px;bottom:8px;background:rgba(0,0,0,.6);color:#fff;font-size:12px;font-weight:700;border-radius:99px;padding:3px 8px;backdrop-filter:blur(6px)}
+.vodt{flex:1;min-width:0;display:flex;flex-direction:column;gap:10px;padding:4px 2px}
+.vodl{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;background:#FF4B3C;color:#fff;font-size:13px;font-weight:800;border-radius:99px;padding:5px 11px}
+.vodfire{font-style:normal;display:inline-block;animation:vodfl 1.4s ease-in-out infinite;transform-origin:50% 90%}
+@keyframes vodfl{0%,100%{transform:scale(1) rotate(-4deg)}50%{transform:scale(1.18) rotate(4deg)}}
+.vodh{font:400 clamp(19px,2.2vw,26px)/1.2 'Days One',sans-serif;letter-spacing:-.01em}
+.vods{display:flex;gap:8px}
+.vods>div{flex:1;background:var(--soft);border-radius:16px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}
+.vods small{font-size:12px;font-weight:700;color:var(--mut)}.vods b{font:400 22px/1.1 'Days One',sans-serif}
+.vodf{font-size:14px;color:var(--mut)}.vodf b{color:var(--ink)}
+.vodb{display:flex;gap:8px;margin-top:auto;flex-wrap:wrap}.vodb .btn{height:46px;padding:0 18px;font-size:15px}
+.vodb .btn.y{flex:1}
+@media(max-width:959px){.vod{gap:12px;padding:12px}.vodc{width:118px}.vodh{font-size:17px}.vods b{font-size:18px}.vods>div{padding:8px 10px}.vodb .btn{height:42px;padding:0 12px;font-size:14px}.vodf{display:none}}
+@media(prefers-reduced-motion:reduce){.vodc img,.vodpl,.vodfire{animation:none}}
 </style>
 </head>
 <body>
@@ -2306,6 +2343,7 @@ home(){
    <div class="mq"><div class="mqw"><div class="mqt">${[...F.slice(0,12),...F.slice(0,12)].map((f,i)=>`<button class="ph" data-f="${f.id}" style="--r:${[-4,3,-2,5,-3,2][i%6]}deg;--y:${[0,22,-10,14,-18,8][i%6]}px" ${i>=12?'tabindex="-1" aria-hidden="true"':''}><img src="img/${f.id}.jpg" alt="" loading="lazy"><span class="phl"><b>${esc(f.t)}</b><i>${f.bonus?tx('Фикс')+' '+usd(f.bonus):rateOf(f)+' / 1K'}</i></span></button>`).join('')}</div></div></div>
   </div>
  </section>
+ ${vodCard()}
  ${s3wallet()}
  ${s3lvl()}
  ${s3season()}
@@ -2764,7 +2802,7 @@ function lgCycle(){const B=LB[S.lg],c=lgCyc();
   <div class="row between" style="gap:10px;flex-wrap:wrap"><span class="tag y">${ic('league',16)} ${tx(c.t)}</span><div class="seg" style="background:#1b1b1b">${['KZ','UZ'].map(k=>`<button class="${S.lg==k?'on':''}" data-lg="${k}" style="${S.lg==k?'background:#fff;color:#0A0A0A':'color:#B9B9B2'}">${k=='KZ'?tx('Казахстан'):tx('Узбекистан')}</button>`).join('')}</div></div>
   <div><small class="lgl">${tx('До конца цикла')}</small><h1 class="lgt timer" id="lcd"></h1><p class="lgr">${tx('14 дней · минимум 4 видео · места по взвешенным просмотрам')}</p></div>
   <div class="prz">${PRZ.map(([pl,a],i)=>`<div style="--k:${i}"><small>${pl} ${tx('место')}</small><b>${fmt(a)} ₸</b></div>`).join('')}</div>
-  <div class="podium">${[1,0,2].map(i=>{const p=B[i];return `<div class="pod p${i+1}"><div>${i==0?'<span class="crown">'+lg('crown',0)+'</span>':''}<span class="av" style="width:${i?58:74}px;height:${i?58:74}px;font-size:${i?20:26}px;margin:0 auto;${avStyle(p.c)}">${avIn(p.n)}</span></div><b>${p.n}</b><small>${fmtK(p.v)}</small><div class="pbar" style="height:${[150,112,90][i]}px"><span>${i+1}</span><em>${fmt(PRZ[i][1])} ₸</em></div></div>`}).join('')}</div>
+  <div class="podium">${[1,0,2].map(i=>{const p=B[i];return `<div class="pod p${i+1}"><div>${i==0?'<span class="crown">'+lg('crown',0)+'</span>':''}<span class="av" style="width:${i?58:74}px;height:${i?58:74}px;font-size:${i?20:26}px;margin:0 auto;${avStyle(p.c)}">${avIn(p.n)}</span></div><b class="pdn">${p.n}</b><span class="pdv">${fmtK(p.v)} <small>${tx('просм.')}</small></span><div class="pbar pd${i+1}"><span class="pdp">${i+1}</span><em class="pdz">${fmt(PRZ[i][1])} ₸</em></div></div>`}).join('')}</div>
  </section>
  <section class="card" style="padding:12px 18px"><div class="row between" style="padding:10px 6px"><h2>${tx('Таблица')}</h2><span class="mut" style="font-size:14px">${B.length} ${tx('участников')}</span></div>
   ${B.slice(3).map((p,i)=>`<div class="lrow"><span class="pl">${i+4}</span><span class="av" style="width:40px;height:40px;font-size:15px;${avStyle(p.c)}">${avIn(p.n)}</span><div class="nm2"><b>${p.n}</b><div class="bar"><i style="width:${Math.round(p.v/B[0].v*100)}%"></i></div></div><div style="text-align:right"><b>${fmtK(p.v)}</b><br><small class="mut">${fmt((PRZ[Math.min(i+3,4)]||PRZ[4])[1])} ₸</small></div></div>`).join('')}
@@ -2865,6 +2903,17 @@ function pzObs(){const L=[...document.querySelectorAll('.pz:not(.in)')];if(!L.le
  const o=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');o.unobserve(en.target)}}),{threshold:.15});L.forEach(x=>o.observe(x));
  setTimeout(()=>L.forEach(x=>x.classList.add('in')),2500);
  if(matchMedia('(hover:hover)').matches)L.forEach(c=>{const a=c.querySelector('.pza');c.addEventListener('pointermove',e=>{const b=a.getBoundingClientRect(),x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;a.style.setProperty('--ry',(x*14).toFixed(1)+'deg');a.style.setProperty('--rx',(-y*10).toFixed(1)+'deg')});c.addEventListener('pointerleave',()=>{a.style.setProperty('--ry','0deg');a.style.setProperty('--rx','0deg')})})}
+
+/* ===== видео дня: лучшее видео за сутки, меняется каждый день (данные для примера, без имён авторов) ===== */
+const VOD=[['shock','НЕЕЕТ, я нашёл это только после экзамена IELTS?!',1240000,148000],['gpt','IELTS 9.0 с GoPrep.gg и 6.0 с ChatGPT',846000,97300],['arc','Меня моггнула игра для IELTS',512000,61200],['ai','Pov: учишь времена с IELTS-учителем',688000,83400],['car','You’re stupid',433000,52100]];
+function vodCard(){const k=Math.floor((Date.now()+5*36e5)/864e5),v=VOD[k%VOD.length],f=F.find(x=>x.id==v[0]),d=new Date(Date.now()+5*36e5);
+ return `<section class="vod"><button class="vodc" data-f="${f.id}" aria-label="${tx('Открыть формат')} ${esc(tx(f.t))}"><img src="img/${f.id}.jpg" alt=""><span class="vodpl" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span class="vodvw">${fmtK(v[2])}</span></button>
+ <div class="vodt"><span class="vodl"><i class="vodfire" aria-hidden="true">🔥</i>${tx('Видео дня')} · ${d.getUTCDate()} ${MGEN[d.getUTCMonth()]}</span>
+  <b class="vodh">«${esc(tx(v[1]))}»</b>
+  <div class="vods"><div><small>${tx('Просмотры за сутки')}</small><b data-cn="${v[2]}">${fmtK(v[2])}</b></div><div><small>${tx('Лайки')}</small><b data-cn="${v[3]}">${fmtK(v[3])}</b></div></div>
+  <span class="vodf">${tx('Формат')}: <b>${esc(tx(f.t))}</b></span>
+  <div class="vodb"><button class="btn y" data-shoot="${f.id}">${tx('Снять такое же')}</button><button class="btn o" data-f="${f.id}">${tx('Бриф')}</button></div></div></section>`}
+function vodCount(){document.querySelectorAll('.vod [data-cn]').forEach(el=>{if(el._d)return;el._d=1;const to=+el.dataset.cn,t0=performance.now(),D=1200;const st=n=>{const p=Math.min(1,(n-t0)/D),e=1-Math.pow(1-p,3);el.textContent=fmtK(Math.round(to*e/100)*100||0);if(p<1)requestAnimationFrame(st);else el.textContent=fmtK(to)};requestAnimationFrame(st)})}
 const EARN=[['Аружан Т.','KZ','#FFD60A',38,4.8e6,1240],['Bagus P.','ID','#2D5BFF',52,6.1e6,1115],['Жасур Р.','UZ','#FF4B3C',31,3.9e6,980],['Дана М.','KZ','#0A0A0A',27,3.1e6,864],['Putri A.','ID','#E9E9E4',44,3.6e6,790],['Тимур К.','KZ','#2D5BFF',22,2.4e6,702],['Нодира С.','UZ','#FFD60A',25,2.2e6,655],['Rizky H.','ID','#FF4B3C',36,2.3e6,611],['Алихан Б.','KZ','#E9E9E4',19,1.9e6,574],['Сабина Ю.','UZ','#0A0A0A',21,1.7e6,540]];
 const $d=n=>money(n,0);
 const FLAG={KZ:'🇰🇿',UZ:'🇺🇿',ID:'🇮🇩'};
@@ -3039,6 +3088,7 @@ Object.assign(I18N,{'Фикс за одобрение':{en:'Fixed fee for approv
 Object.assign(I18N,{"Первые шаги":{en:"First steps",kk:"Алғашқы қадамдар",id:"Langkah pertama",tr:"İlk adımlar",fil:"Mga unang hakbang",ko:"첫 단계"},"Посмотри":{en:"Watch",kk:"Көр",id:"Tonton",tr:"İzle",fil:"Panoorin",ko:"보기"},"Изучи":{en:"Explore",kk:"Зертте",id:"Pelajari",tr:"Keşfet",fil:"Alamin",ko:"살펴보기"},"Начни":{en:"Start",kk:"Баста",id:"Mulai",tr:"Başla",fil:"Simulan",ko:"시작"},"Заработай":{en:"Earn",kk:"Таап ал",id:"Dapatkan",tr:"Kazan",fil:"Kumita",ko:"벌기"},"Форматы и ставки":{en:"Formats and rates",kk:"Форматтар мен ставкалар",id:"Format dan tarif",tr:"Formatlar ve ücretler",fil:"Mga format at rate",ko:"포맷과 단가"},"Первое видео":{en:"First video",kk:"Алғашқы видео",id:"Video pertama",tr:"İlk video",fil:"Unang video",ko:"첫 영상"},"за 5 уроков":{en:"for 5 lessons",kk:"5 сабақ үшін",id:"untuk 5 pelajaran",tr:"5 ders için",fil:"para sa 5 aralin",ko:"레슨 5개 완료 시"},"Уроки":{en:"Lessons",kk:"Сабақтар",id:"Pelajaran",tr:"Dersler",fil:"Mga aralin",ko:"레슨"},"на балансе":{en:"on your balance",kk:"балансыңда",id:"di saldo",tr:"bakiyende",fil:"nasa balanse mo",ko:"잔액에 있어요"},"Не сейчас":{en:"Not now",kk:"Қазір емес",id:"Nanti saja",tr:"Şimdi değil",fil:"Hindi muna",ko:"나중에"},"Так не пропустишь ревью и выплаты":{en:"You won't miss reviews and payouts",kk:"Ревью мен төлемдерді өткізіп алмайсың",id:"Biar nggak ketinggalan review dan pembayaran",tr:"Böylece incelemeleri ve ödemeleri kaçırmazsın",fil:"Para hindi mo ma-miss ang review at bayad",ko:"검토와 지급 소식을 놓치지 않아요"},"Ревью, выплаты и ответы поддержки. Без спама.":{en:"Reviews, payouts and support replies. No spam.",kk:"Ревью, төлемдер және қолдау жауаптары. Спамсыз.",id:"Review, pembayaran, dan balasan support. Tanpa spam.",tr:"İncelemeler, ödemeler ve destek yanıtları. Spam yok.",fil:"Review, bayad at sagot ng support. Walang spam.",ko:"검토, 지급, 고객지원 답변. 스팸 없음."},"Как привязать аккаунт":{en:"How to link an account",kk:"Аккаунтты қалай байлау керек",id:"Cara menautkan akun",tr:"Hesap nasıl bağlanır",fil:"Paano i-link ang account",ko:"계정 연결 방법"}});
 Object.assign(I18N,{"Задание":{"en":"Task","id":"Tugas"},"Задания для тебя":{"en":"Tasks for you","id":"Tugas untukmu"},"Задание для тебя":{"en":"A task for you","id":"Tugas untukmu"},"Бонус":{"en":"Bonus","id":"Bonus"},"Выполнено":{"en":"Done","id":"Selesai"},"Бонус на балансе":{"en":"Bonus is on your balance","id":"Bonus sudah masuk saldo"},"Готово":{"en":"Done","id":"Selesai"},"по Астане":{"en":"Astana time","id":"waktu Astana"},"осталось":{"en":"left","id":"tersisa"},"время вышло":{"en":"time is up","id":"waktu habis"},"Сними":{"en":"Shoot","id":"Rekam"},"Сними видео":{"en":"Shoot a video","id":"Rekam video"},"Снять":{"en":"Shoot","id":"Rekam"},"Засчитываем видео этого формата, отправленные до дедлайна. Бонус придёт на баланс, когда одобрим последнее.":{"en":"Videos in this format sent before the deadline count. The bonus lands on your balance once the last one is approved.","id":"Video format ini yang dikirim sebelum tenggat dihitung. Bonus masuk saldo setelah video terakhir disetujui."},"Бонус пришёл на баланс":{"en":"Bonus landed on your balance","id":"Bonus masuk saldo"},"Зал славы":{"en":"Hall of Fame","id":"Hall of Fame"},"Топ заработка":{"en":"Top earners","id":"Top penghasilan"},"Ранги и призы":{"en":"Ranks and prizes","id":"Peringkat dan hadiah"},"Лидеры сезона":{"en":"Season leaders","id":"Pemimpin musim"},"Сезоны":{"en":"Seasons","id":"Musim"},"Как считаем":{"en":"How we count","id":"Cara hitung"},"Зима":{"en":"Winter","id":"Musim dingin"},"Весна":{"en":"Spring","id":"Musim semi"},"Лето":{"en":"Summer","id":"Musim panas"},"Осень":{"en":"Autumn","id":"Musim gugur"},"идёт сейчас":{"en":"now","id":"sedang berjalan"},"закрыт, ранги засчитаны":{"en":"closed, ranks counted","id":"selesai, peringkat dihitung"},"Пока без ранга":{"en":"No rank yet","id":"Belum ada peringkat"},"просмотров за сезон":{"en":"views this season","id":"tayangan musim ini"},"Призы копятся: взял Платину, забираешь всё, что ниже. Каждый приз выдаём один раз за всё время, отправляем после конца сезона.":{"en":"Prizes stack: reach Platinum and you get everything below it too. Each prize is given once ever and sent after the season ends.","id":"Hadiah menumpuk: capai Platinum dan dapat semua di bawahnya. Tiap hadiah diberikan sekali saja dan dikirim setelah musim berakhir."},"В зачёт идут только видео, опубликованные в текущем сезоне":{"en":"Only videos published this season count","id":"Hanya video yang terbit musim ini yang dihitung"},"Видео, одобренное на 50%, считается половиной просмотров":{"en":"A video approved at 50% counts as half its views","id":"Video yang disetujui 50% dihitung setengah tayangannya"},"Каждый сезон начинается с нуля":{"en":"Every season starts from zero","id":"Tiap musim mulai dari nol"},"14 дней · минимум 4 видео · места по взвешенным просмотрам":{"en":"14 days · at least 4 videos · ranked by weighted views","id":"14 hari · minimal 4 video · peringkat dari tayangan tertimbang"},"Лига откроется на LVL 2: ещё":{"en":"The league opens at LVL 2:","id":"Liga terbuka di LVL 2:"},"просмотров за месяц":{"en":"more views this month","id":"tayangan lagi bulan ini"},"Призы из настроек Креаты, участники для примера":{"en":"Prizes come from Creata settings, participants are samples","id":"Hadiah dari pengaturan Creata, peserta hanya contoh"},"Ранги и призы из настроек Креаты, участники для примера":{"en":"Ranks and prizes come from Creata settings, participants are samples","id":"Peringkat dan hadiah dari pengaturan Creata, peserta hanya contoh"},"1 декабря – 28 февраля":{"en":"1 December – 28 February","id":"1 Desember – 28 Februari"},"Лига":{"en":"League","id":"Liga"}});
 Object.assign(I18N,{"Петличка":{"en":"Lav mic","id":"Mic klip"},"Гимбал":{"en":"Gimbal","id":"Gimbal"},"Свет":{"en":"Light","id":"Lampu"},"Ранг взят":{"en":"Rank reached","id":"Peringkat tercapai"},"Ранги и призы из настроек Креаты":{"en":"Ranks and prizes come from Creata settings","id":"Peringkat dan hadiah dari pengaturan Creata"}});
+Object.assign(I18N,{"Видео дня":{"en":"Video of the day","id":"Video hari ini"},"Просмотры за сутки":{"en":"Views in 24 h","id":"Tayangan 24 jam"},"Лайки":{"en":"Likes","id":"Suka"},"Формат":{"en":"Format","id":"Format"},"Снять такое же":{"en":"Shoot one like it","id":"Rekam yang mirip"},"Бриф":{"en":"Brief","id":"Brief"},"просм.":{"en":"views","id":"tayangan"},"Открыть формат":{"en":"Open format","id":"Buka format"}});
 const RUS=Object.create(null);
 function lang(){try{return localStorage.getItem('cr3-lang')||'ru'}catch(e){return S.lang||'ru'}}
 function custom(){try{return JSON.parse(localStorage.getItem('cr3-langc')||'[]')}catch(e){return S.langc||[]}}
@@ -3212,7 +3262,7 @@ function render(){
  const v=location.hash.slice(1)||'home',k=V[v]?v:'home';
  if(k=='tasks'&&!TS.fi){TS.fi=1;tSave()}chrome(k);$('#view').innerHTML=V[k]();motion(k);clearInterval(cdT);
  if(k=='league'){pzObs();const end=new Date(lgCyc().e);const tick=()=>{const s=Math.max(0,(end-new Date())/1000|0),e=$('#lcd');if(e)e.textContent=`${s/86400|0}д ${(s%86400)/3600|0}ч ${String((s%3600)/60|0).padStart(2,'0')}м`};tick();cdT=setInterval(tick,20000)}
- if(k=='home'){const end=new Date(F[0].dl);const tick=()=>{const s=Math.max(0,(end-new Date())/1000|0),e=$('#cd');if(e)e.textContent=`${s/86400|0}д ${(s%86400)/3600|0}ч ${String((s%3600)/60|0).padStart(2,'0')}м`};tick();cdT=setInterval(tick,20000)}
+ if(k=='home'){vodCount();const end=new Date(F[0].dl);const tick=()=>{const s=Math.max(0,(end-new Date())/1000|0),e=$('#cd');if(e)e.textContent=`${s/86400|0}д ${(s%86400)/3600|0}ч ${String((s%3600)/60|0).padStart(2,'0')}м`};tick();cdT=setInterval(tick,20000)}
  if(k=='community')fitChat();
  const c=$('#chat');if(c)c.scrollTop=c.scrollHeight;const tb=$('#tgbody');if(tb)tb.scrollTop=tb.scrollHeight;
 }
