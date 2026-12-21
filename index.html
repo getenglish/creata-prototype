@@ -1981,7 +1981,7 @@ html.dark .qx{border-color:#e9e9e4}
 .pz-gold .pza{background:radial-gradient(circle at 50% 45%,#5A4304,transparent 60%),linear-gradient(160deg,#2B2205,#0A0A0A)}
 .pz-platinum .pza{background:radial-gradient(circle at 15% 10%,#fff,transparent 40%),linear-gradient(135deg,#EAF1F6,#BCCAD6 55%,#8FA2B3)}
 .pz-diamond .pza{background:radial-gradient(circle at 85% 15%,#F2FDFF,transparent 40%),linear-gradient(135deg,#BDEFFF,#5CC4F0 50%,#1F6FD0)}
-.pz-titan .pza{background:radial-gradient(circle at 32% 75%,rgba(255,214,10,.4),transparent 50%),linear-gradient(160deg,#34353B,#0A0A0A)}
+.pz-titan .pza{background:radial-gradient(circle at 30% 65%,rgba(46,92,255,.55),transparent 52%),linear-gradient(160deg,#2B2C33,#0A0A0A)}
 .pzkit{position:relative;width:100%;height:100%}
 .pzkit figure{position:absolute;margin:0;border-radius:18px;overflow:hidden;box-shadow:0 14px 30px -10px rgba(20,30,40,.55);background:#000;transition:transform .5s cubic-bezier(.16,1,.3,1)}
 .pzkit img{width:100%;height:100%;object-fit:cover;display:block}
@@ -1995,10 +1995,10 @@ html.dark .qx{border-color:#e9e9e4}
 @keyframes pzk2{0%{transform:translateY(30%);opacity:0}100%{transform:translateY(4px);opacity:1}}
 .pz:hover .pzkit .k1{transform:rotate(-12deg) translateX(-6px)}.pz:hover .pzkit .k3{transform:rotate(12deg) translateX(6px)}
 .pztit{position:relative;width:100%;height:100%}
-.pzph{position:absolute;right:9%;top:9%;width:40%;height:82%;object-fit:cover;border-radius:22px;transform:rotate(7deg);box-shadow:0 20px 40px -12px rgba(0,0,0,.8);animation:pzfl 5s ease-in-out infinite reverse}
+.pzph{position:absolute;right:8%;top:9%;width:42%;height:82%;object-fit:cover;border-radius:22px;transform:rotate(7deg);box-shadow:0 20px 40px -12px rgba(0,0,0,.8);animation:pzfl 5s ease-in-out infinite reverse}
 .pztl{position:absolute;right:7%;bottom:7%;z-index:2;background:rgba(255,255,255,.94);color:#0A0A0A;font-size:12px;font-weight:700;border-radius:99px;padding:3px 9px;white-space:nowrap}
 .pzkit .k3 figcaption{left:auto;right:8px}
-.pztc{position:absolute;left:4%;bottom:2%;width:56%;height:92%}
+.pztc{position:absolute;left:8%;bottom:3%;width:42%;height:92%}
 .pztc svg{width:100%;height:100%;display:block;filter:drop-shadow(0 14px 18px rgba(0,0,0,.6))}
 .pzb{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px}
 .pzh{display:flex;align-items:center;justify-content:space-between;gap:8px}
@@ -2801,16 +2801,29 @@ function zLetter(){return `<svg viewBox="0 0 320 220" aria-hidden="true"><defs><
  <path d="M66 120l94 50 94-50v76a8 8 0 0 1-8 8H74a8 8 0 0 1-8-8z" fill="url(#zsE)"/><path d="M66 196l70-44M254 196l-70-44" stroke="#C3C5CE" stroke-width="1"/>
  <g class="pzseal"><circle cx="160" cy="168" r="17" fill="url(#zsW)"/><circle cx="160" cy="168" r="13" fill="none" stroke="#fff" stroke-opacity=".6"/><ellipse cx="155" cy="166" rx="1.8" ry="3.2" fill="#5D606B"/><ellipse cx="165" cy="166" rx="1.8" ry="3.2" fill="#5D606B"/><path d="M157.6 171.4h4.8a2.4 1.8 0 0 1-4.8 0z" fill="#5D606B"/></g>
  ${zSp(52,56,7,'#fff',0)}${zSp(270,40,5,'#fff',1.4)}${zSp(276,150,6,'#fff',2.3)}</svg>`}
-function zCup(id,top,mid,dark,rim,crown){return `<defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${dark}"/><stop offset=".3" stop-color="${top}"/><stop offset=".55" stop-color="${mid}"/><stop offset="1" stop-color="${dark}"/></linearGradient></defs>
- <path d="M66 46c-30 0-30 50 10 56" fill="none" stroke="url(#${id})" stroke-width="9" stroke-linecap="round"/><path d="M154 46c30 0 30 50-10 56" fill="none" stroke="url(#${id})" stroke-width="9" stroke-linecap="round"/>
- <path d="M60 34h100v34c0 44-22 64-50 68-28-4-50-24-50-68z" fill="url(#${id})"/><ellipse cx="110" cy="34" rx="50" ry="7" fill="${rim}"/><ellipse cx="110" cy="35" rx="42" ry="4.5" fill="${dark}" opacity=".55"/>
- <path d="M74 44c2 34 12 54 26 64" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="5" stroke-linecap="round"/>
- <rect x="100" y="134" width="20" height="22" fill="url(#${id})"/><ellipse cx="110" cy="146" rx="15" ry="5" fill="url(#${id})"/>
- <rect x="80" y="156" width="60" height="10" rx="3" fill="url(#${id})"/><rect x="70" y="166" width="80" height="26" rx="5" fill="#141416"/><rect x="88" y="173" width="44" height="12" rx="2" fill="url(#${id})"/>
- ${crown?`<path d="M88 22l7 10 15-18 15 18 7-10-2 16H90z" fill="#FFD60A"/><circle cx="110" cy="12" r="3" fill="#FFD60A"/>`:''}`}
-function zGold(){return `<svg viewBox="0 0 320 220" aria-hidden="true"><circle cx="160" cy="104" r="86" fill="url(#zgR)"/><defs><radialGradient id="zgR"><stop offset="0" stop-color="#FFD23F" stop-opacity=".45"/><stop offset="1" stop-color="#FFD23F" stop-opacity="0"/></radialGradient></defs>
- <g class="pzfl"><g transform="translate(50 8)">${zCup('zgC','#FFF3B0','#FFD23F','#B88100','#FFE88A',0)}${zCr(92,76,.26,'#9A6B00')}<text x="110" y="182.5" font-family="'Days One',sans-serif" font-size="8" fill="#3a2a00" text-anchor="middle">1M</text></g></g>
- ${zSp(70,50,9,'#FFE88A',0)}${zSp(256,70,7,'#FFE88A',1)}${zSp(240,176,5,'#FFE88A',2)}${zSp(84,170,6,'#FFE88A',1.6)}</svg>`}
+/* кубки как настоящие: стеклянная стела, зеркальная пластина с Преппи, подставка GoPrep 2026 */
+const zStar=(x,y,r)=>{let d='';for(let k=0;k<10;k++){const a=Math.PI/5*k-Math.PI/2,rr=k%2?r*.45:r;d+=(k?'L':'M')+(x+rr*Math.cos(a)).toFixed(2)+' '+(y+rr*Math.sin(a)).toFixed(2)}return `<path d="${d}Z"/>`};
+const zHeart=(x,y,r)=>`<path d="M${x} ${y+r*.9}C${x-r*1.4} ${y} ${x-r*1.1} ${y-r*1.1} ${x} ${y-r*.35}C${x+r*1.1} ${y-r*1.1} ${x+r*1.4} ${y} ${x} ${y+r*.9}Z"/>`;
+function zTrophy(k){const g=k=='gold',id='zt'+k,word=g?'GOLD':'TITAN',num=g?'1.000.000':'15.000.000';
+ const pl=g?['#FFF3A6','#E9C600','#B58E00','#6E5500']:['#5C86FF','#2448E6','#0F2BA8','#071663'];
+ return `<defs><linearGradient id="${id}p" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${pl[0]}"/><stop offset=".35" stop-color="${pl[1]}"/><stop offset=".72" stop-color="${pl[2]}"/><stop offset="1" stop-color="${pl[3]}"/></linearGradient>
+ <linearGradient id="${id}g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".26"/><stop offset=".5" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#fff" stop-opacity=".18"/></linearGradient></defs>
+ <path d="M14 22H66c20 0 34 16 34 36V202H14z" fill="url(#${id}g)" stroke="#fff" stroke-opacity=".8" stroke-width="1.2"/>
+ <path d="M18 26V198" stroke="#fff" stroke-opacity=".5" stroke-width="1"/><path d="M14 150L100 64V96L14 182z" fill="#fff" opacity=".07"/>
+ <text transform="translate(44 118) rotate(-90)" font-family="'Days One',sans-serif" font-size="26" textLength="88" lengthAdjust="spacingAndGlyphs" fill="${g?'#E3BE55':'#D6D9DF'}">${word}</text>
+ <path d="M72 88H116V176A24 24 0 0 1 92 200H48V112A24 24 0 0 1 72 88Z" fill="url(#${id}p)" stroke="#fff" stroke-opacity=".55" stroke-width=".8"/>
+ <path d="M60 92L116 148V164L52 100z" fill="#fff" opacity=".16"/>
+ <g opacity=".14" stroke="#000" stroke-width="2">${[0,1,2,3,4,5].map(n=>`<path d="M50 ${150+n*8}L114 ${134+n*8}"/>`).join('')}</g>
+ <rect x="56" y="104" width="52" height="27" rx="13.5" fill="${g?'#FFD60A':'#F1F2F4'}" opacity="${g?.92:1}"/>
+ <g fill="#151515">${g?zStar(72.5,116.5,5.2)+zStar(91.5,116.5,5.2)+'<path d="M79 122.5h6a3 3.4 0 0 1-6 0z"/>':zHeart(72.5,116,4.6)+zHeart(91.5,116,4.6)+'<ellipse cx="82" cy="125.2" rx="2.3" ry="2.6"/>'}</g>
+ <text x="82" y="160" font-family="'Days One',sans-serif" font-size="12" fill="#fff" text-anchor="middle">${word}</text>
+ <text x="82" y="168" font-family="Geist,sans-serif" font-size="5" font-weight="700" fill="#fff" fill-opacity=".9" text-anchor="middle">for reaching</text>
+ <text x="82" y="174.5" font-family="Geist,sans-serif" font-size="5" font-weight="700" fill="#fff" fill-opacity=".9" text-anchor="middle">${num} views</text>
+ <path d="M8 200H122L128 208H2z" fill="#fff" fill-opacity=".5"/><rect x="2" y="208" width="126" height="18" rx="1.5" fill="#fff" fill-opacity=".26" stroke="#fff" stroke-opacity=".6" stroke-width=".8"/>
+ <text x="65" y="221" font-family="'Days One',sans-serif" font-size="8.5" fill="${g?'#E3BE55':'#D6D9DF'}" text-anchor="middle">GoPrep 2026</text>`}
+function zGold(){return `<svg viewBox="0 0 320 220" aria-hidden="true"><defs><radialGradient id="zgR"><stop offset="0" stop-color="#FFD23F" stop-opacity=".42"/><stop offset="1" stop-color="#FFD23F" stop-opacity="0"/></radialGradient></defs><circle cx="160" cy="112" r="92" fill="url(#zgR)"/>
+ <g class="pzfl"><g transform="translate(103 1) scale(.94)">${zTrophy('gold')}</g></g>
+ ${zSp(80,52,9,'#FFE88A',0)}${zSp(250,64,7,'#FFE88A',1)}${zSp(244,178,5,'#FFE88A',2)}${zSp(88,172,6,'#FFE88A',1.6)}</svg>`}
 function zIelts(){return `<svg viewBox="0 0 320 220" aria-hidden="true"><defs><linearGradient id="zdD" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E4FAFF"/><stop offset=".5" stop-color="#7DD8F7"/><stop offset="1" stop-color="#2D8FE0"/></linearGradient></defs>
  <g class="pzfl"><g transform="rotate(-6 160 110)"><path d="M48 52h140a8 8 0 0 0 16 0h68a12 12 0 0 1 12 12v92a12 12 0 0 1-12 12h-68a8 8 0 0 0-16 0H48a12 12 0 0 1-12-12V64a12 12 0 0 1 12-12z" fill="#000" opacity=".16" transform="translate(4 6)"/>
  <path d="M48 52h140a8 8 0 0 0 16 0h68a12 12 0 0 1 12 12v92a12 12 0 0 1-12 12h-68a8 8 0 0 0-16 0H48a12 12 0 0 1-12-12V64a12 12 0 0 1 12-12z" fill="#fff"/>
@@ -2822,7 +2835,7 @@ function zIelts(){return `<svg viewBox="0 0 320 220" aria-hidden="true"><defs><l
  <g transform="translate(240 96)"><path d="M-20-8l8-12h24l8 12-20 26z" fill="url(#zdD)"/><path d="M-20-8h40M-12-20l4 12 8 26 8-26 4-12" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="1.2"/></g>
  <text x="240" y="146" font-family="'Days One',sans-serif" font-size="14" fill="#0A0A0A" text-anchor="middle">5M</text></g></g>
  ${zSp(40,38,8,'#fff',0)}${zSp(290,46,6,'#fff',.8)}${zSp(286,186,9,'#fff',1.7)}${zSp(64,190,5,'#fff',2.4)}</svg>`}
-function zTitan(){return `<svg viewBox="0 0 220 200" aria-hidden="true">${zCup('ztC','#A9ADB8','#5B5F6A','#1C1D22','#C9CCD4',1)}${zCr(92,76,.26,'#FFD60A')}<text x="110" y="182.5" font-family="'Days One',sans-serif" font-size="8" fill="#0A0A0A" text-anchor="middle">15M</text></svg>`}
+function zTitan(){return `<svg viewBox="0 0 130 230" aria-hidden="true">${zTrophy('titan')}</svg>`}
 const PZART=[()=>zCert(),()=>zLetter(),()=>zGold(),
  ()=>`<div class="pzkit"><figure class="k1"><img src="img/prz/mic.jpg" alt="" loading="lazy"><figcaption>${tx('Петличка')}</figcaption></figure><figure class="k2"><img src="img/prz/gimbal.jpg" alt="" loading="lazy"><figcaption>${tx('Гимбал')}</figcaption></figure><figure class="k3"><img src="img/prz/light.jpg" alt="" loading="lazy"><figcaption>${tx('Свет')}</figcaption></figure></div>`,
  ()=>zIelts(),

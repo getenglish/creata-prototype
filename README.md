@@ -9,7 +9,7 @@
 - `dist/`: то, что выложено на Vercel. `dist/index.html` = `index.html`, в который встроен `data.js`.
   - `dist/img/`: обложки форматов, `dist/img/av/`: фото-аватарки участников (Unsplash, список в `AVATARS-unsplash.txt`).
   - `dist/tut/`: видео курса новичка, `dist/fonts/`: Days One и Geist, `dist/shots/`: скриншоты для страницы в Kernel.
-- `dist/img/prz/`: фото призов Зала славы с Unsplash: mic 1764557207162-e98edb2457e8, light 1771444700441-6e8bc12f16d6, gimbal 1703081167394-bb6d575248d0, iphone (бургунди) 1790603833088-b98000dbb4c6. Сертификат, письмо, кубки и ваучер IELTS нарисованы в коде (SVG).
+- `dist/img/prz/`: фото призов Зала славы с Unsplash: mic 1764557207162-e98edb2457e8, light 1771444700441-6e8bc12f16d6, gimbal 1703081167394-bb6d575248d0, iphone (iPhone 18 Pro в бургунди) 1790997572873-8025224f5df8. Сертификат, письмо, ваучер IELTS и кубки Gold и Titan (по фото настоящих кубков) нарисованы в коде (SVG).
 - `docs/ux-research-2026-12-21.md`: исследование удобства и сравнение с крупными приложениями.
 
 ## Выложить
