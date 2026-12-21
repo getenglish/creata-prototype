@@ -1944,6 +1944,78 @@ html.dark .qx{border-color:#e9e9e4}
 .hofd{margin-top:12px}.hofd summary{font-weight:700;cursor:pointer;padding:6px 0}
 .hofc{margin:6px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:15px}
 @media(max-width:700px){.szn{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* зал славы: витрина призов */
+.hofh{position:relative;overflow:hidden}
+.hofh>*:not(.snow){position:relative}
+.snow{position:absolute;inset:0;pointer-events:none}
+.snow i{position:absolute;top:-12px;width:calc(7px*var(--s));height:calc(7px*var(--s));border-radius:50%;background:#fff;opacity:.55;animation:snowf linear infinite}
+@keyframes snowf{0%{transform:translate(0,-10px)}50%{transform:translate(14px,180px)}100%{transform:translate(-6px,380px);opacity:0}}
+.hofbar i{position:relative;overflow:hidden}
+.hofbar i::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.7),transparent);transform:translateX(-100%);animation:barsh 2.6s ease-in-out infinite}
+@keyframes barsh{0%,30%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+.pzg{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:620px){.pzg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1180px){.pzg{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.pz{border-radius:26px;background:var(--bg);border:1px solid var(--line);overflow:hidden;display:flex;flex-direction:column;opacity:0;transform:translateY(28px) scale(.98);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1),box-shadow .3s;transition-delay:calc(var(--k)*70ms)}
+.pz.in{opacity:1;transform:none}
+.pz:hover{box-shadow:0 18px 40px -18px rgba(0,0,0,.35)}
+.pza{position:relative;aspect-ratio:16/11;overflow:hidden;display:grid;place-items:center;perspective:800px}
+.pza::after{content:'';position:absolute;inset:-20%;background:linear-gradient(115deg,transparent 38%,rgba(255,255,255,.42) 50%,transparent 62%);transform:translateX(-110%);animation:pzsh 6s ease-in-out infinite;animation-delay:calc(var(--k)*.7s);pointer-events:none}
+@keyframes pzsh{0%,55%{transform:translateX(-110%)}85%,100%{transform:translateX(110%)}}
+.pzt{width:100%;height:100%;display:grid;place-items:center;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .4s cubic-bezier(.16,1,.3,1)}
+.pzt>svg{width:100%;height:100%;display:block}
+.pzfl{animation:pzfl 4.5s ease-in-out infinite}
+@keyframes pzfl{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.pzsp{transform-box:fill-box;transform-origin:center;animation:pztw 2.8s ease-in-out infinite}
+@keyframes pztw{0%,100%{opacity:0;transform:scale(.3) rotate(0)}50%{opacity:1;transform:scale(1) rotate(45deg)}}
+.pzseal{transform-box:fill-box;transform-origin:center}
+.pz.in .pzseal{animation:pzst .9s .5s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes pzst{0%{transform:scale(1.8);opacity:0}100%{transform:scale(1);opacity:1}}
+.pz.in .pzlet{animation:pzlt 1.3s .35s cubic-bezier(.16,1,.3,1) both}
+@keyframes pzlt{0%{transform:translateY(46px)}100%{transform:translateY(0)}}
+.pz.in .pzpap{animation:pzpp 1s .2s cubic-bezier(.16,1,.3,1) both;transform-box:fill-box;transform-origin:center}
+@keyframes pzpp{0%{transform:rotate(8deg) translateY(20px);opacity:0}100%{transform:none;opacity:1}}
+.pz-bronze .pza{background:radial-gradient(circle at 20% 15%,#FFE3C2,transparent 45%),linear-gradient(135deg,#E9A86C,#B8682F 55%,#7E401B)}
+.pz-silver .pza{background:radial-gradient(circle at 80% 10%,#fff,transparent 45%),linear-gradient(135deg,#F3F4F8,#C3C6D0 55%,#8E919E)}
+.pz-gold .pza{background:radial-gradient(circle at 50% 45%,#5A4304,transparent 60%),linear-gradient(160deg,#2B2205,#0A0A0A)}
+.pz-platinum .pza{background:radial-gradient(circle at 15% 10%,#fff,transparent 40%),linear-gradient(135deg,#EAF1F6,#BCCAD6 55%,#8FA2B3)}
+.pz-diamond .pza{background:radial-gradient(circle at 85% 15%,#F2FDFF,transparent 40%),linear-gradient(135deg,#BDEFFF,#5CC4F0 50%,#1F6FD0)}
+.pz-titan .pza{background:radial-gradient(circle at 32% 75%,rgba(255,214,10,.4),transparent 50%),linear-gradient(160deg,#34353B,#0A0A0A)}
+.pzkit{position:relative;width:100%;height:100%}
+.pzkit figure{position:absolute;margin:0;border-radius:18px;overflow:hidden;box-shadow:0 14px 30px -10px rgba(20,30,40,.55);background:#000;transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.pzkit img{width:100%;height:100%;object-fit:cover;display:block}
+.pzkit figcaption{position:absolute;left:8px;bottom:8px;background:rgba(255,255,255,.92);color:#0A0A0A;font-size:12px;font-weight:700;border-radius:99px;padding:3px 9px}
+.pzkit .k1{width:36%;aspect-ratio:1;left:6%;top:24%;transform:rotate(-8deg)}
+.pzkit .k3{width:36%;aspect-ratio:1;right:6%;top:22%;transform:rotate(8deg)}
+.pzkit .k2{width:34%;aspect-ratio:4/5;left:33%;top:10%;z-index:2;transform:translateY(4px)}
+.pz.in .pzkit .k1{animation:pzk1 .9s .2s cubic-bezier(.16,1,.3,1) both}.pz.in .pzkit .k3{animation:pzk3 .9s .3s cubic-bezier(.16,1,.3,1) both}.pz.in .pzkit .k2{animation:pzk2 .9s .1s cubic-bezier(.16,1,.3,1) both}
+@keyframes pzk1{0%{transform:translate(40%,10%) rotate(0);opacity:0}100%{transform:rotate(-8deg);opacity:1}}
+@keyframes pzk3{0%{transform:translate(-40%,10%) rotate(0);opacity:0}100%{transform:rotate(8deg);opacity:1}}
+@keyframes pzk2{0%{transform:translateY(30%);opacity:0}100%{transform:translateY(4px);opacity:1}}
+.pz:hover .pzkit .k1{transform:rotate(-12deg) translateX(-6px)}.pz:hover .pzkit .k3{transform:rotate(12deg) translateX(6px)}
+.pztit{position:relative;width:100%;height:100%}
+.pzph{position:absolute;right:9%;top:9%;width:40%;height:82%;object-fit:cover;border-radius:22px;transform:rotate(7deg);box-shadow:0 20px 40px -12px rgba(0,0,0,.8);animation:pzfl 5s ease-in-out infinite reverse}
+.pztl{position:absolute;right:7%;bottom:7%;z-index:2;background:rgba(255,255,255,.94);color:#0A0A0A;font-size:12px;font-weight:700;border-radius:99px;padding:3px 9px;white-space:nowrap}
+.pzkit .k3 figcaption{left:auto;right:8px}
+.pztc{position:absolute;left:4%;bottom:2%;width:56%;height:92%}
+.pztc svg{width:100%;height:100%;display:block;filter:drop-shadow(0 14px 18px rgba(0,0,0,.6))}
+.pzb{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px}
+.pzh{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pzr{display:flex;align-items:center;gap:7px;font-size:17px}
+.pzr i{width:10px;height:10px;border-radius:50%;background:var(--pc,#ccc)}
+.pz-bronze{--pc:#C77D45}.pz-silver{--pc:#A6A9B4}.pz-gold{--pc:#F0B400}.pz-platinum{--pc:#8FA2B3}.pz-diamond{--pc:#3AA8EC}.pz-titan{--pc:#0A0A0A}
+.pzv{font:400 15px/1 'Days One',sans-serif}
+.pzn{font-size:14px;color:var(--mut);line-height:1.35}
+.pzs{align-self:flex-start;font-size:13px;font-weight:700;border-radius:99px;padding:4px 10px;margin-top:2px}
+.pzs.ok{background:var(--yel);color:#0A0A0A}
+.pzp{display:flex;align-items:center;gap:10px;margin-top:2px}
+.pzp .bar{flex:1;height:6px}
+.pzp small{font-size:13px;color:var(--mut);white-space:nowrap}
+.pz.nx{border:1.5px solid var(--ink)}
+.pz.got .pza::before{content:'✓';position:absolute;top:12px;right:12px;z-index:3;width:30px;height:30px;border-radius:50%;background:var(--yel);color:#0A0A0A;display:grid;place-items:center;font-weight:800;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+html.dark .pz{background:#141417}
+@media(prefers-reduced-motion:reduce){.pz{opacity:1;transform:none}.pza::after,.pzfl,.pzsp,.snow,.pzph,.hofbar i::after{animation:none!important}.snow{display:none}}
 </style>
 </head>
 <body>
@@ -2725,29 +2797,84 @@ function lgCycle(){const B=LB[S.lg],c=lgCyc();
 
 /* ===== зал славы: сезоны по 3 месяца, ранги от просмотров за сезон ===== */
 const SZN=[['❄️','Зима','1 декабря – 28 февраля','now'],['🌱','Весна','1 марта – 31 мая',''],['☀️','Лето','1 июня – 31 августа',''],['🍂','Осень','1 сентября – 30 ноября','end']];
-const HOFL=[['Арман','KZ',4.2e6],['Bagus P.','ID',3.4e6],['Аружан Т.','KZ',3.1e6],['Шахзод','UZ',1.9e6],['Putri A.','ID',1.2e6]];
 const rankOf=v=>{let r=-1;RANKS.forEach((x,i)=>{if(v>=x[2])r=i});return r};
+/* знаки: лицо Креаты и Преппи GoPrep */
+const zCr=(x,y,s,c='#0A0A0A')=>`<g transform="translate(${x} ${y}) scale(${s})"><g fill="none" stroke="${c}" stroke-width="11" stroke-linecap="round"><path d="M8 32V18a10 10 0 0 1 10-10h14"/><path d="M108 8h14a10 10 0 0 1 10 10v14"/><path d="M132 72v14a10 10 0 0 1-10 10h-14"/><path d="M32 96H18A10 10 0 0 1 8 86V72"/></g><g fill="${c}" transform="translate(70 53) scale(0.92) translate(-278.09 -197.11)"><path d="M313.8 195.1c0 7.6-4.5 13.7-10 13.7s-10-6.1-10-13.7 4.5-13.7 10-13.7 10 6.1 10 13.7Z"/><path d="M240.1 195.1c0 7.6 4.5 13.7 10 13.7s10-6.1 10-13.7-4.5-13.7-10-13.7-10 6.1-10 13.7Z"/><path d="M287.1 203.7c0 2.5-4.5 7.4-10.1 7.4s-10.1-4.9-10.1-7.4 4.5-2.2 10.1-2.2 10.1-.3 10.1 2.2Z"/></g></g>`;
+const zPp=(x,y,w,c='#FF4B3C',f='#000')=>{const h=w*.6;return `<g><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${h/2}" fill="${c}"/><ellipse cx="${x+w*.37}" cy="${y+h*.44}" rx="${w*.05}" ry="${h*.15}" fill="${f}"/><ellipse cx="${x+w*.63}" cy="${y+h*.44}" rx="${w*.05}" ry="${h*.15}" fill="${f}"/><path d="M${x+w*.44} ${y+h*.64}h${w*.12}a${w*.06} ${h*.1} 0 0 1-${w*.12} 0z" fill="${f}"/></g>`};
+const zSp=(x,y,s,c='#fff',d=0)=>`<path class="pzsp" style="animation-delay:${d}s" d="M${x} ${y-s}C${x+s*.15} ${y-s*.15} ${x+s*.15} ${y-s*.15} ${x+s} ${y}C${x+s*.15} ${y+s*.15} ${x+s*.15} ${y+s*.15} ${x} ${y+s}C${x-s*.15} ${y+s*.15} ${x-s*.15} ${y+s*.15} ${x-s} ${y}C${x-s*.15} ${y-s*.15} ${x-s*.15} ${y-s*.15} ${x} ${y-s}Z" fill="${c}"/>`;
+const zSig=(x,y,c='#2a2a2a')=>`<path d="M${x} ${y}c6-10 10-12 12-6s-4 12 2 6 9-14 13-8-3 10 3 6 8-6 12-4" fill="none" stroke="${c}" stroke-width="1.4" stroke-linecap="round"/>`;
+function zCert(){const n=esc(who('me').n||'Твоё имя');return `<svg viewBox="0 0 320 220" aria-hidden="true"><defs><linearGradient id="zbS" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6C893"/><stop offset=".5" stop-color="#C77D45"/><stop offset="1" stop-color="#8A4B22"/></linearGradient></defs>
+ <g class="pzpap"><rect x="44" y="28" width="240" height="172" rx="6" fill="#000" opacity=".18" transform="rotate(-4 160 110) translate(4 6)"/>
+ <g transform="rotate(-4 160 110)"><rect x="40" y="22" width="240" height="172" rx="6" fill="#FFFBF3"/><rect x="48" y="30" width="224" height="156" rx="3" fill="none" stroke="#C77D45" stroke-width="1.6"/><rect x="52" y="34" width="216" height="148" rx="2" fill="none" stroke="#C77D45" stroke-width=".6"/>
+ ${zCr(122,41,.13)}<text x="160" y="51" font-family="Geist,sans-serif" font-size="9" font-weight="700" fill="#9C5A2C" text-anchor="middle">×</text>${zPp(170,42,22)}
+ <text x="160" y="84" font-family="'Days One',sans-serif" font-size="21" fill="#0A0A0A" text-anchor="middle">СЕРТИФИКАТ</text>
+ <text x="160" y="98" font-family="Geist,sans-serif" font-size="8" font-weight="600" fill="#9C8A74" text-anchor="middle" letter-spacing="1.5">ВРУЧАЕТСЯ</text>
+ <text x="160" y="118" font-family="Geist,sans-serif" font-size="13.5" font-weight="700" fill="#0A0A0A" text-anchor="middle">${n}</text><line x1="92" y1="124" x2="228" y2="124" stroke="#E2D3BF" stroke-width="1"/>
+ <text x="160" y="138" font-family="Geist,sans-serif" font-size="8" font-weight="600" fill="#6E5F4E" text-anchor="middle">Бронза · 100 000 просмотров · зима 2026/27</text>
+ ${zSig(76,164)}${zSig(132,162,'#FF4B3C')}<line x1="72" y1="170" x2="118" y2="170" stroke="#D9CBB7"/><line x1="128" y1="170" x2="174" y2="170" stroke="#D9CBB7"/>
+ <text x="95" y="178" font-family="Geist,sans-serif" font-size="6" fill="#9C8A74" text-anchor="middle">CREATA</text><text x="151" y="178" font-family="Geist,sans-serif" font-size="6" fill="#9C8A74" text-anchor="middle">GOPREP</text>
+ <g class="pzseal"><path d="M224 168l-8 24 9-5 5 9 6-22z" fill="#9C5A2C"/><path d="M248 168l8 24-9-5-5 9-6-22z" fill="#8A4B22"/><circle cx="236" cy="160" r="21" fill="url(#zbS)"/><circle cx="236" cy="160" r="16" fill="none" stroke="#FBE1C4" stroke-width="1" stroke-dasharray="2 2"/><text x="236" y="164" font-family="'Days One',sans-serif" font-size="10" fill="#fff" text-anchor="middle">100K</text></g>
+ </g></g>${zSp(36,40,7,'#FFF4E4',0)}${zSp(292,60,5,'#FFF4E4',1.2)}${zSp(290,190,6,'#FFF4E4',2.1)}</svg>`}
+function zLetter(){return `<svg viewBox="0 0 320 220" aria-hidden="true"><defs><linearGradient id="zsE" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBFBFD"/><stop offset="1" stop-color="#C9CBD4"/></linearGradient><radialGradient id="zsW" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#F4F5F8"/><stop offset=".6" stop-color="#B5B8C3"/><stop offset="1" stop-color="#80838F"/></radialGradient></defs>
+ <rect x="66" y="104" width="188" height="104" rx="8" fill="#000" opacity=".14" transform="translate(3 5)"/><rect x="66" y="100" width="188" height="104" rx="8" fill="#E4E6EC"/>
+ <g class="pzlet"><rect x="84" y="20" width="152" height="150" rx="4" fill="#fff"/>${zCr(96,30,.11)}${zPp(115,31,18)}
+ <text x="96" y="66" font-family="'Days One',sans-serif" font-size="11.5" fill="#0A0A0A">Рекомендательное</text><text x="96" y="80" font-family="'Days One',sans-serif" font-size="11.5" fill="#0A0A0A">письмо</text>
+ <rect x="96" y="90" width="124" height="3.5" rx="2" fill="#E6E7EC"/><rect x="96" y="98" width="110" height="3.5" rx="2" fill="#E6E7EC"/><rect x="96" y="106" width="118" height="3.5" rx="2" fill="#E6E7EC"/><rect x="96" y="114" width="84" height="3.5" rx="2" fill="#E6E7EC"/>
+ ${zSig(98,134,'#FF4B3C')}</g>
+ <path d="M66 120l94 50 94-50v76a8 8 0 0 1-8 8H74a8 8 0 0 1-8-8z" fill="url(#zsE)"/><path d="M66 196l70-44M254 196l-70-44" stroke="#C3C5CE" stroke-width="1"/>
+ <g class="pzseal"><circle cx="160" cy="168" r="17" fill="url(#zsW)"/><circle cx="160" cy="168" r="13" fill="none" stroke="#fff" stroke-opacity=".6"/><ellipse cx="155" cy="166" rx="1.8" ry="3.2" fill="#5D606B"/><ellipse cx="165" cy="166" rx="1.8" ry="3.2" fill="#5D606B"/><path d="M157.6 171.4h4.8a2.4 1.8 0 0 1-4.8 0z" fill="#5D606B"/></g>
+ ${zSp(52,56,7,'#fff',0)}${zSp(270,40,5,'#fff',1.4)}${zSp(276,150,6,'#fff',2.3)}</svg>`}
+function zCup(id,top,mid,dark,rim,crown){return `<defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${dark}"/><stop offset=".3" stop-color="${top}"/><stop offset=".55" stop-color="${mid}"/><stop offset="1" stop-color="${dark}"/></linearGradient></defs>
+ <path d="M66 46c-30 0-30 50 10 56" fill="none" stroke="url(#${id})" stroke-width="9" stroke-linecap="round"/><path d="M154 46c30 0 30 50-10 56" fill="none" stroke="url(#${id})" stroke-width="9" stroke-linecap="round"/>
+ <path d="M60 34h100v34c0 44-22 64-50 68-28-4-50-24-50-68z" fill="url(#${id})"/><ellipse cx="110" cy="34" rx="50" ry="7" fill="${rim}"/><ellipse cx="110" cy="35" rx="42" ry="4.5" fill="${dark}" opacity=".55"/>
+ <path d="M74 44c2 34 12 54 26 64" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="5" stroke-linecap="round"/>
+ <rect x="100" y="134" width="20" height="22" fill="url(#${id})"/><ellipse cx="110" cy="146" rx="15" ry="5" fill="url(#${id})"/>
+ <rect x="80" y="156" width="60" height="10" rx="3" fill="url(#${id})"/><rect x="70" y="166" width="80" height="26" rx="5" fill="#141416"/><rect x="88" y="173" width="44" height="12" rx="2" fill="url(#${id})"/>
+ ${crown?`<path d="M88 22l7 10 15-18 15 18 7-10-2 16H90z" fill="#FFD60A"/><circle cx="110" cy="12" r="3" fill="#FFD60A"/>`:''}`}
+function zGold(){return `<svg viewBox="0 0 320 220" aria-hidden="true"><circle cx="160" cy="104" r="86" fill="url(#zgR)"/><defs><radialGradient id="zgR"><stop offset="0" stop-color="#FFD23F" stop-opacity=".45"/><stop offset="1" stop-color="#FFD23F" stop-opacity="0"/></radialGradient></defs>
+ <g class="pzfl"><g transform="translate(50 8)">${zCup('zgC','#FFF3B0','#FFD23F','#B88100','#FFE88A',0)}${zCr(92,76,.26,'#9A6B00')}<text x="110" y="182.5" font-family="'Days One',sans-serif" font-size="8" fill="#3a2a00" text-anchor="middle">1M</text></g></g>
+ ${zSp(70,50,9,'#FFE88A',0)}${zSp(256,70,7,'#FFE88A',1)}${zSp(240,176,5,'#FFE88A',2)}${zSp(84,170,6,'#FFE88A',1.6)}</svg>`}
+function zIelts(){return `<svg viewBox="0 0 320 220" aria-hidden="true"><defs><linearGradient id="zdD" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E4FAFF"/><stop offset=".5" stop-color="#7DD8F7"/><stop offset="1" stop-color="#2D8FE0"/></linearGradient></defs>
+ <g class="pzfl"><g transform="rotate(-6 160 110)"><path d="M48 52h140a8 8 0 0 0 16 0h68a12 12 0 0 1 12 12v92a12 12 0 0 1-12 12h-68a8 8 0 0 0-16 0H48a12 12 0 0 1-12-12V64a12 12 0 0 1 12-12z" fill="#000" opacity=".16" transform="translate(4 6)"/>
+ <path d="M48 52h140a8 8 0 0 0 16 0h68a12 12 0 0 1 12 12v92a12 12 0 0 1-12 12h-68a8 8 0 0 0-16 0H48a12 12 0 0 1-12-12V64a12 12 0 0 1 12-12z" fill="#fff"/>
+ <line x1="196" y1="66" x2="196" y2="156" stroke="#B9E6F7" stroke-width="1.5" stroke-dasharray="4 4"/>
+ <text x="54" y="76" font-family="Geist,sans-serif" font-size="7.5" font-weight="700" fill="#2D8FE0" letter-spacing="1.4">ВАУЧЕР · CREATA × GOPREP</text>
+ <text x="52" y="118" font-family="'Days One',sans-serif" font-size="38" fill="#0A0A0A">IELTS</text>
+ <text x="54" y="138" font-family="Geist,sans-serif" font-size="11" font-weight="700" fill="#0A0A0A">Экзамен оплачен</text>
+ <g fill="#0A0A0A">${[0,3,5,9,11,14,18,20,23,27,29,32,36,38,41,45,48,50,54,57].map((x,i)=>`<rect x="${54+x*2}" y="146" width="${i%3?1.4:2.6}" height="12"/>`).join('')}</g>
+ <g transform="translate(240 96)"><path d="M-20-8l8-12h24l8 12-20 26z" fill="url(#zdD)"/><path d="M-20-8h40M-12-20l4 12 8 26 8-26 4-12" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="1.2"/></g>
+ <text x="240" y="146" font-family="'Days One',sans-serif" font-size="14" fill="#0A0A0A" text-anchor="middle">5M</text></g></g>
+ ${zSp(40,38,8,'#fff',0)}${zSp(290,46,6,'#fff',.8)}${zSp(286,186,9,'#fff',1.7)}${zSp(64,190,5,'#fff',2.4)}</svg>`}
+function zTitan(){return `<svg viewBox="0 0 220 200" aria-hidden="true">${zCup('ztC','#A9ADB8','#5B5F6A','#1C1D22','#C9CCD4',1)}${zCr(92,76,.26,'#FFD60A')}<text x="110" y="182.5" font-family="'Days One',sans-serif" font-size="8" fill="#0A0A0A" text-anchor="middle">15M</text></svg>`}
+const PZART=[()=>zCert(),()=>zLetter(),()=>zGold(),
+ ()=>`<div class="pzkit"><figure class="k1"><img src="img/prz/mic.jpg" alt="" loading="lazy"><figcaption>${tx('Петличка')}</figcaption></figure><figure class="k2"><img src="img/prz/gimbal.jpg" alt="" loading="lazy"><figcaption>${tx('Гимбал')}</figcaption></figure><figure class="k3"><img src="img/prz/light.jpg" alt="" loading="lazy"><figcaption>${tx('Свет')}</figcaption></figure></div>`,
+ ()=>zIelts(),
+ ()=>`<div class="pztit"><img class="pzph" src="img/prz/iphone.jpg" alt="" loading="lazy"><span class="pztl">iPhone 18 Pro Max</span><div class="pztc pzfl">${zTitan()}</div></div>`];
+const PZK=['bronze','silver','gold','platinum','diamond','titan'];
 function hof(){const r=rankOf(S.sv),a=RANKS[r],n=RANKS[r+1],p=n?Math.min(100,Math.round(S.sv/n[2]*100)):100,dl=Math.max(0,Math.ceil((Date.UTC(2027,1,28,19)-Date.now())/864e5));
- return `<section class="card dark hofh">
+ const snow=Array.from({length:16},(_,i)=>`<i style="left:${(i*37+11)%100}%;animation-delay:${-(i*1.7)%9}s;animation-duration:${7+(i*13)%6}s;--s:${.5+(i%4)*.25}"></i>`).join('');
+ return `<section class="card dark hofh"><span class="snow" aria-hidden="true">${snow}</span>
   <div class="row between" style="gap:10px;flex-wrap:wrap"><span class="tag y">❄️ ${tx('Зима')} · ${tx('1 декабря – 28 февраля')}</span><span class="lgl" style="margin:0">${tx('осталось')} ${dl} ${tx('дн')}</span></div>
   <h1 class="lgt" style="color:#fff">${tx('Зал славы')}</h1>
   <div class="hofme">${avHtml('me',56,20)}<div><b>${a?tx(a[1]):tx('Пока без ранга')}</b><small>${fmtK(S.sv)} ${tx('просмотров за сезон')}</small></div></div>
-  ${n?`<div class="bar"><i style="width:${p}%"></i></div><p class="lgr">${tx('До')} «${tx(n[1])}» ${tx('ещё')} ${fmtK(n[2]-S.sv)} · ${tx('приз')}: ${tx(n[3]).toLowerCase()}</p>`:''}
+  ${n?`<div class="bar hofbar"><i style="width:${p}%"></i></div><p class="lgr">${tx('До')} «${tx(n[1])}» ${tx('ещё')} ${fmtK(n[2]-S.sv)} · ${tx('приз')}: ${tx(n[3]).toLowerCase()}</p>`:''}
  </section>
- <div class="hofg">
-  <section class="card"><h2>${tx('Ранги и призы')}</h2>
-   <div class="hofr">${RANKS.map((x,i)=>{const got=S.sv>=x[2];return `<div class="hrk ${got?'got':''} ${i==r+1?'nx':''}"><span class="hrd">${got?'✓':lg(x[4],0)}</span><span class="hrt"><b>${tx(x[1])}</b><small>${tx(x[3])}</small></span><b class="hrv">${fmtK(x[2])}</b></div>`}).join('')}</div>
-   <p class="mut hofn">${tx('Призы копятся: взял Платину, забираешь всё, что ниже. Каждый приз выдаём один раз за всё время, отправляем после конца сезона.')}</p>
-  </section>
-  <section class="card"><h2>${tx('Лидеры сезона')}</h2>
-   ${HOFL.map((h,i)=>{const k=rankOf(h[2]);return `<div class="lrow"><span class="pl">${i+1}</span><span class="av" style="width:40px;height:40px">${avIn(h[0])}</span><div class="nm2"><b>${h[0]} <i style="font-style:normal">${FLAG[h[1]]}</i></b><small class="mut">${fmtK(h[2])} · ${tx(RANKS[k][1])}</small></div><span class="hrd sm">${lg(RANKS[k][4],0)}</span></div>`}).join('')}
-  </section>
- </div>
+ <div class="pzg">${RANKS.map((x,i)=>{const got=S.sv>=x[2],nx=i==r+1,pp=Math.min(100,Math.round(S.sv/x[2]*100));
+  return `<article class="pz pz-${PZK[i]} ${got?'got':''} ${nx?'nx':''}" style="--k:${i}"><div class="pza"><div class="pzt">${PZART[i]()}</div></div>
+   <div class="pzb"><div class="pzh"><b class="pzr"><i></i>${tx(x[1])}</b><span class="pzv">${fmtK(x[2])}</span></div><span class="pzn">${tx(x[3])}</span>
+   ${got?`<span class="pzs ok">✓ ${tx('Ранг взят')}</span>`:`<div class="pzp"><div class="bar"><i style="width:${pp}%"></i></div><small>${tx('ещё')} ${fmtK(x[2]-S.sv)}</small></div>`}</div></article>`}).join('')}</div>
+ <p class="mut hofn">${tx('Призы копятся: взял Платину, забираешь всё, что ниже. Каждый приз выдаём один раз за всё время, отправляем после конца сезона.')}</p>
  <section class="card"><h2>${tx('Сезоны')}</h2>
   <div class="szn">${SZN.map(([e,nm,d,s])=>`<div class="${s}"><b>${e} ${tx(nm)}</b><small>${tx(d)}</small>${s=='now'?`<small class="sznt">${tx('идёт сейчас')}</small>`:s=='end'?`<small class="sznt">${tx('закрыт, ранги засчитаны')}</small>`:''}</div>`).join('')}</div>
   <details class="hofd"><summary>${tx('Как считаем')}</summary><ul class="hofc"><li>${tx('В зачёт идут только видео, опубликованные в текущем сезоне')}</li><li>${tx('Видео, одобренное на 50%, считается половиной просмотров')}</li><li>${tx('Каждый сезон начинается с нуля')}</li></ul></details>
  </section>
- <p class="sample">${tx('Ранги и призы из настроек Креаты, участники для примера')}</p>`}
+ <p class="sample">${tx('Ранги и призы из настроек Креаты')}</p>`}
+/* появление карточек при прокрутке и наклон за курсором */
+function pzObs(){const L=[...document.querySelectorAll('.pz:not(.in)')];if(!L.length)return;
+ if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion:reduce)').matches){L.forEach(x=>x.classList.add('in'));return}
+ const o=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');o.unobserve(en.target)}}),{threshold:.15});L.forEach(x=>o.observe(x));
+ setTimeout(()=>L.forEach(x=>x.classList.add('in')),2500);
+ if(matchMedia('(hover:hover)').matches)L.forEach(c=>{const a=c.querySelector('.pza');c.addEventListener('pointermove',e=>{const b=a.getBoundingClientRect(),x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;a.style.setProperty('--ry',(x*14).toFixed(1)+'deg');a.style.setProperty('--rx',(-y*10).toFixed(1)+'deg')});c.addEventListener('pointerleave',()=>{a.style.setProperty('--ry','0deg');a.style.setProperty('--rx','0deg')})})}
 const EARN=[['Аружан Т.','KZ','#FFD60A',38,4.8e6,1240],['Bagus P.','ID','#2D5BFF',52,6.1e6,1115],['Жасур Р.','UZ','#FF4B3C',31,3.9e6,980],['Дана М.','KZ','#0A0A0A',27,3.1e6,864],['Putri A.','ID','#E9E9E4',44,3.6e6,790],['Тимур К.','KZ','#2D5BFF',22,2.4e6,702],['Нодира С.','UZ','#FFD60A',25,2.2e6,655],['Rizky H.','ID','#FF4B3C',36,2.3e6,611],['Алихан Б.','KZ','#E9E9E4',19,1.9e6,574],['Сабина Ю.','UZ','#0A0A0A',21,1.7e6,540]];
 const $d=n=>money(n,0);
 const FLAG={KZ:'🇰🇿',UZ:'🇺🇿',ID:'🇮🇩'};
@@ -2921,6 +3048,7 @@ Object.assign(I18N,{'С чего начать':{en:'Where to start',kk:'Неде
 Object.assign(I18N,{'Фикс за одобрение':{en:'Fixed fee for approval',kk:'Мақұлдау үшін фикс',id:'Fix untuk persetujuan',tr:'Onay için sabit ücret',fil:'Fixed fee sa approval',ko:'승인 고정금'},'За просмотры':{en:'For views',kk:'Қаралымдар үшін',id:'Untuk views',tr:'İzlenmeler için',fil:'Para sa views',ko:'조회수 수익'},'Без комиссии':{en:'No fee',kk:'Комиссиясыз',id:'Tanpa biaya',tr:'Komisyonsuz',fil:'Walang fee',ko:'수수료 없음'},'друг начал снимать':{en:'friend started filming',kk:'досың түсіре бастады',id:'teman mulai bikin video',tr:'arkadaşın çekmeye başladı',fil:'nagsimula nang mag-film ang kaibigan',ko:'친구가 촬영을 시작했어요'},'выведено':{en:'withdrawn',kk:'шығарылды',id:'ditarik',tr:'çekildi',fil:'na-withdraw',ko:'출금'},'Вывод денег':{en:'Withdrawal',kk:'Ақша шығару',id:'Penarikan',tr:'Para çekme',fil:'Withdrawal',ko:'출금'},'Дата':{en:'Date',kk:'Күні',id:'Tanggal',tr:'Tarih',fil:'Petsa',ko:'날짜'},'Срок':{en:'Arrives in',kk:'Мерзімі',id:'Waktu',tr:'Süre',fil:'Darating sa',ko:'도착'},'Номер операции':{en:'Transaction ID',kk:'Операция нөмірі',id:'ID transaksi',tr:'İşlem no.',fil:'Transaction ID',ko:'거래 번호'},'Вопрос по выводу':{en:'Ask about this withdrawal',kk:'Шығару бойынша сұрақ',id:'Tanya soal penarikan ini',tr:'Bu çekim hakkında sor',fil:'Magtanong tungkol dito',ko:'이 출금 문의하기'},'придёт за':{en:'arrives in',kk:'келеді',id:'tiba dalam',tr:'gelir',fil:'darating sa',ko:'도착 예정'},'Аватарка':{en:'Avatar',kk:'Аватар',id:'Avatar',tr:'Avatar',fil:'Avatar',ko:'아바타'},'Загрузить своё фото':{en:'Upload your photo',kk:'Өз фотоңды жүкте',id:'Unggah fotomu',tr:'Kendi fotoğrafını yükle',fil:'I-upload ang photo mo',ko:'내 사진 올리기'},'Преппи из брендбука':{en:'Preppy from the brand book',kk:'Брендбуктан Преппи',id:'Preppy dari brand book',tr:'Marka kitabından Preppy',fil:'Preppy mula sa brand book',ko:'브랜드북 Preppy'},'В стиле Креаты':{en:'Creata style',kk:'Креата стилінде',id:'Gaya Creata',tr:'Creata tarzı',fil:'Creata style',ko:'Creata 스타일'},'Убрать аватарку':{en:'Remove avatar',kk:'Аватарды алып тастау',id:'Hapus avatar',tr:'Avatarı kaldır',fil:'Alisin ang avatar',ko:'아바타 삭제'},'Аватарка обновлена':{en:'Avatar updated',kk:'Аватар жаңартылды',id:'Avatar diperbarui',tr:'Avatar güncellendi',fil:'Na-update ang avatar',ko:'아바타를 바꿨어요'},'Своё фото, Преппи или Креата':{en:'Your photo, Preppy or Creata',kk:'Өз фотоң, Преппи немесе Креата',id:'Fotomu, Preppy atau Creata',tr:'Fotoğrafın, Preppy ya da Creata',fil:'Photo mo, Preppy o Creata',ko:'내 사진, Preppy 또는 Creata'},'Выбрать':{en:'Choose',kk:'Таңдау',id:'Pilih',tr:'Seç',fil:'Pumili',ko:'선택'},'или выбери готовую':{en:'or pick a ready one',kk:'немесе дайынын таңда',id:'atau pilih yang sudah jadi',tr:'ya da hazır birini seç',fil:'o pumili ng handa na',ko:'또는 준비된 것 고르기'},'просмотров до лиги':{en:'views to the league',kk:'лигаға дейін қаралым',id:'views lagi ke liga',tr:'lige kadar izlenme',fil:'views papuntang liga',ko:'리그까지 조회수'},'ещё':{en:'more',kk:'тағы',id:'lagi',tr:'daha',fil:'pa',ko:'남음'},'до':{en:'to',kk:'дейін',id:'ke',tr:'kadar',fil:'hanggang',ko:'까지'},'Октябрь':{en:'October',kk:'Қазан',id:'Oktober',tr:'Ekim',fil:'Oktubre',ko:'10월'},'Ноябрь':{en:'November',kk:'Қараша',id:'November',tr:'Kasım',fil:'Nobyembre',ko:'11월'},'Декабрь':{en:'December',kk:'Желтоқсан',id:'Desember',tr:'Aralık',fil:'Disyembre',ko:'12월'},'2–4 дня':{en:'2–4 days',kk:'2–4 күн',id:'2–4 hari',tr:'2–4 gün',fil:'2–4 araw',ko:'2–4일'}});
 Object.assign(I18N,{"Первые шаги":{en:"First steps",kk:"Алғашқы қадамдар",id:"Langkah pertama",tr:"İlk adımlar",fil:"Mga unang hakbang",ko:"첫 단계"},"Посмотри":{en:"Watch",kk:"Көр",id:"Tonton",tr:"İzle",fil:"Panoorin",ko:"보기"},"Изучи":{en:"Explore",kk:"Зертте",id:"Pelajari",tr:"Keşfet",fil:"Alamin",ko:"살펴보기"},"Начни":{en:"Start",kk:"Баста",id:"Mulai",tr:"Başla",fil:"Simulan",ko:"시작"},"Заработай":{en:"Earn",kk:"Таап ал",id:"Dapatkan",tr:"Kazan",fil:"Kumita",ko:"벌기"},"Форматы и ставки":{en:"Formats and rates",kk:"Форматтар мен ставкалар",id:"Format dan tarif",tr:"Formatlar ve ücretler",fil:"Mga format at rate",ko:"포맷과 단가"},"Первое видео":{en:"First video",kk:"Алғашқы видео",id:"Video pertama",tr:"İlk video",fil:"Unang video",ko:"첫 영상"},"за 5 уроков":{en:"for 5 lessons",kk:"5 сабақ үшін",id:"untuk 5 pelajaran",tr:"5 ders için",fil:"para sa 5 aralin",ko:"레슨 5개 완료 시"},"Уроки":{en:"Lessons",kk:"Сабақтар",id:"Pelajaran",tr:"Dersler",fil:"Mga aralin",ko:"레슨"},"на балансе":{en:"on your balance",kk:"балансыңда",id:"di saldo",tr:"bakiyende",fil:"nasa balanse mo",ko:"잔액에 있어요"},"Не сейчас":{en:"Not now",kk:"Қазір емес",id:"Nanti saja",tr:"Şimdi değil",fil:"Hindi muna",ko:"나중에"},"Так не пропустишь ревью и выплаты":{en:"You won't miss reviews and payouts",kk:"Ревью мен төлемдерді өткізіп алмайсың",id:"Biar nggak ketinggalan review dan pembayaran",tr:"Böylece incelemeleri ve ödemeleri kaçırmazsın",fil:"Para hindi mo ma-miss ang review at bayad",ko:"검토와 지급 소식을 놓치지 않아요"},"Ревью, выплаты и ответы поддержки. Без спама.":{en:"Reviews, payouts and support replies. No spam.",kk:"Ревью, төлемдер және қолдау жауаптары. Спамсыз.",id:"Review, pembayaran, dan balasan support. Tanpa spam.",tr:"İncelemeler, ödemeler ve destek yanıtları. Spam yok.",fil:"Review, bayad at sagot ng support. Walang spam.",ko:"검토, 지급, 고객지원 답변. 스팸 없음."},"Как привязать аккаунт":{en:"How to link an account",kk:"Аккаунтты қалай байлау керек",id:"Cara menautkan akun",tr:"Hesap nasıl bağlanır",fil:"Paano i-link ang account",ko:"계정 연결 방법"}});
 Object.assign(I18N,{"Задание":{"en":"Task","id":"Tugas"},"Задания для тебя":{"en":"Tasks for you","id":"Tugas untukmu"},"Задание для тебя":{"en":"A task for you","id":"Tugas untukmu"},"Бонус":{"en":"Bonus","id":"Bonus"},"Выполнено":{"en":"Done","id":"Selesai"},"Бонус на балансе":{"en":"Bonus is on your balance","id":"Bonus sudah masuk saldo"},"Готово":{"en":"Done","id":"Selesai"},"по Астане":{"en":"Astana time","id":"waktu Astana"},"осталось":{"en":"left","id":"tersisa"},"время вышло":{"en":"time is up","id":"waktu habis"},"Сними":{"en":"Shoot","id":"Rekam"},"Сними видео":{"en":"Shoot a video","id":"Rekam video"},"Снять":{"en":"Shoot","id":"Rekam"},"Засчитываем видео этого формата, отправленные до дедлайна. Бонус придёт на баланс, когда одобрим последнее.":{"en":"Videos in this format sent before the deadline count. The bonus lands on your balance once the last one is approved.","id":"Video format ini yang dikirim sebelum tenggat dihitung. Bonus masuk saldo setelah video terakhir disetujui."},"Бонус пришёл на баланс":{"en":"Bonus landed on your balance","id":"Bonus masuk saldo"},"Зал славы":{"en":"Hall of Fame","id":"Hall of Fame"},"Топ заработка":{"en":"Top earners","id":"Top penghasilan"},"Ранги и призы":{"en":"Ranks and prizes","id":"Peringkat dan hadiah"},"Лидеры сезона":{"en":"Season leaders","id":"Pemimpin musim"},"Сезоны":{"en":"Seasons","id":"Musim"},"Как считаем":{"en":"How we count","id":"Cara hitung"},"Зима":{"en":"Winter","id":"Musim dingin"},"Весна":{"en":"Spring","id":"Musim semi"},"Лето":{"en":"Summer","id":"Musim panas"},"Осень":{"en":"Autumn","id":"Musim gugur"},"идёт сейчас":{"en":"now","id":"sedang berjalan"},"закрыт, ранги засчитаны":{"en":"closed, ranks counted","id":"selesai, peringkat dihitung"},"Пока без ранга":{"en":"No rank yet","id":"Belum ada peringkat"},"просмотров за сезон":{"en":"views this season","id":"tayangan musim ini"},"Призы копятся: взял Платину, забираешь всё, что ниже. Каждый приз выдаём один раз за всё время, отправляем после конца сезона.":{"en":"Prizes stack: reach Platinum and you get everything below it too. Each prize is given once ever and sent after the season ends.","id":"Hadiah menumpuk: capai Platinum dan dapat semua di bawahnya. Tiap hadiah diberikan sekali saja dan dikirim setelah musim berakhir."},"В зачёт идут только видео, опубликованные в текущем сезоне":{"en":"Only videos published this season count","id":"Hanya video yang terbit musim ini yang dihitung"},"Видео, одобренное на 50%, считается половиной просмотров":{"en":"A video approved at 50% counts as half its views","id":"Video yang disetujui 50% dihitung setengah tayangannya"},"Каждый сезон начинается с нуля":{"en":"Every season starts from zero","id":"Tiap musim mulai dari nol"},"14 дней · минимум 4 видео · места по взвешенным просмотрам":{"en":"14 days · at least 4 videos · ranked by weighted views","id":"14 hari · minimal 4 video · peringkat dari tayangan tertimbang"},"Лига откроется на LVL 2: ещё":{"en":"The league opens at LVL 2:","id":"Liga terbuka di LVL 2:"},"просмотров за месяц":{"en":"more views this month","id":"tayangan lagi bulan ini"},"Призы из настроек Креаты, участники для примера":{"en":"Prizes come from Creata settings, participants are samples","id":"Hadiah dari pengaturan Creata, peserta hanya contoh"},"Ранги и призы из настроек Креаты, участники для примера":{"en":"Ranks and prizes come from Creata settings, participants are samples","id":"Peringkat dan hadiah dari pengaturan Creata, peserta hanya contoh"},"1 декабря – 28 февраля":{"en":"1 December – 28 February","id":"1 Desember – 28 Februari"},"Лига":{"en":"League","id":"Liga"}});
+Object.assign(I18N,{"Петличка":{"en":"Lav mic","id":"Mic klip"},"Гимбал":{"en":"Gimbal","id":"Gimbal"},"Свет":{"en":"Light","id":"Lampu"},"Ранг взят":{"en":"Rank reached","id":"Peringkat tercapai"},"Ранги и призы из настроек Креаты":{"en":"Ranks and prizes come from Creata settings","id":"Peringkat dan hadiah dari pengaturan Creata"}});
 const RUS=Object.create(null);
 function lang(){try{return localStorage.getItem('cr3-lang')||'ru'}catch(e){return S.lang||'ru'}}
 function custom(){try{return JSON.parse(localStorage.getItem('cr3-langc')||'[]')}catch(e){return S.langc||[]}}
@@ -3093,7 +3221,7 @@ let cdT;
 function render(){
  const v=location.hash.slice(1)||'home',k=V[v]?v:'home';
  if(k=='tasks'&&!TS.fi){TS.fi=1;tSave()}chrome(k);$('#view').innerHTML=V[k]();motion(k);clearInterval(cdT);
- if(k=='league'){const end=new Date(lgCyc().e);const tick=()=>{const s=Math.max(0,(end-new Date())/1000|0),e=$('#lcd');if(e)e.textContent=`${s/86400|0}д ${(s%86400)/3600|0}ч ${String((s%3600)/60|0).padStart(2,'0')}м`};tick();cdT=setInterval(tick,20000)}
+ if(k=='league'){pzObs();const end=new Date(lgCyc().e);const tick=()=>{const s=Math.max(0,(end-new Date())/1000|0),e=$('#lcd');if(e)e.textContent=`${s/86400|0}д ${(s%86400)/3600|0}ч ${String((s%3600)/60|0).padStart(2,'0')}м`};tick();cdT=setInterval(tick,20000)}
  if(k=='home'){const end=new Date(F[0].dl);const tick=()=>{const s=Math.max(0,(end-new Date())/1000|0),e=$('#cd');if(e)e.textContent=`${s/86400|0}д ${(s%86400)/3600|0}ч ${String((s%3600)/60|0).padStart(2,'0')}м`};tick();cdT=setInterval(tick,20000)}
  if(k=='community')fitChat();
  const c=$('#chat');if(c)c.scrollTop=c.scrollHeight;const tb=$('#tgbody');if(tb)tb.scrollTop=tb.scrollHeight;
