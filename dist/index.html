@@ -2115,6 +2115,14 @@ html.dark .vst li.dn i{color:#0A0A0A}
 @media(max-width:600px){#view .vrw{flex-wrap:wrap;gap:10px}#view .vrw .vmain .thumb{width:44px!important;height:52px!important}#view .vrw .t b{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
  .vrt{flex-direction:row;align-items:center;width:100%;justify-content:flex-start;flex-wrap:wrap;padding-left:58px;text-align:left}.vrt .btn{margin-left:auto}
  .vst li{font-size:11px}.vst li i{width:26px;height:26px}.vst li:not(:last-child)::after{top:13px}}
+
+/* v76: курс новичка на телефоне компактнее: без строки «Урок N» (номер есть на обложке), меньше отступ снизу */
+@media(max-width:959px){
+ .crs{padding-bottom:16px!important;gap:12px}
+ .crow{padding-bottom:0!important}
+ .cst{gap:8px}.cst small{display:none}
+ .cst b{font-size:14.5px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+}
 </style>
 </head>
 <body>
