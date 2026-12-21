@@ -2147,7 +2147,7 @@ const V={
 home(){
  const mx=Math.max(...F.map(f=>f.bonus||0));
  const cdone=TUT.every(x=>tdone(x.n));
-  return `${steps()}
+  return `${cdone?'':course()}
  <div class="homew">
  ${unread()?`<a class="card hnews" href="#community">${ic('community',22)}<span><b>${tx('Новое в сообществе')}</b></span><i class="pdot">${unread()}</i></a>`:''}
  <section class="hero dark mqh">
@@ -2164,7 +2164,7 @@ home(){
  ${s3lvl()}
  ${s3season()}
  ${refHome()}
- ${course()}
+ ${cdone?course():''}
  </div>`;
 },
 league(){
@@ -2668,16 +2668,9 @@ const tdur=n=>mmss(TDUR[tutLang()][n-1]);
 const tmark=n=>tdone(n)?'✓':topen(n)?PLAY:ic('lock',15);
 const CB=2000;
 function cbGive(){if(TS.w.length>=5&&!TS.bonus){TS.bonus=1;tSave();S.bal+=CB;S.hist&&S.hist.unshift({d:'Сегодня',t:'Бонус за регистрацию и курс новичка',a:CB});toast&&toast('+'+usd(CB)+' '+tx('на баланс: курс пройден'))}}
-function steps(){const mx=Math.max(...F.map(f=>f.bonus||0)),w=TS.v||[],
- L=[['Посмотри',tx('Как тут платят'),tdur(1),tdone(1)||w.includes(1),'button','data-tnum="1"'],
-  ['Изучи',tx('Форматы и ставки'),tx('до')+' '+usd(mx),!!TS.fi,'a','href="#tasks"'],
-  ['Начни',tx('Первое видео'),'',!!TS.fs,'button','data-shoot=""'],
-  ['Заработай','+'+usd(CB)+' '+tx('за 5 уроков'),TS.w.length+'/5',TUT.every(x=>tdone(x.n)),'button',`data-tnum="${tfirst()}"`]];
- const dn=L.filter(x=>x[3]).length;if(dn==L.length)return '';const cur=L.findIndex(x=>!x[3]);
- return `<section class="card fstep"><div class="row between"><h2>${tx('Первые шаги')}</h2><span class="tag ${dn?'y':'k'}">${dn}/${L.length}</span></div><div class="fsrows">${L.map(([v,o,m,d,tg,a],i)=>`<${tg} class="fsrow ${d?'d':''} ${i==cur?'cur':''}" ${a}><i class="fsnum">${d?'✓':i+1}</i><span class="fstx"><b>${tx(v)}</b><small>${o}</small></span>${m?`<em>${m}</em>`:''}<span class="fschev" aria-hidden="true">›</span></${tg}>`).join('')}</div></section>`}
 function course(f){const dn=TS.w.length;
  if(dn>=5&&!f)return `<button class="tcard d" data-tnum="1"><span class="tci"><img src="${tsrc(1,'jpg')}" alt=""><span class="cpl">✓</span></span><span class="tct"><small>${tx('Уроки')} · 5/5</small><b>${tx('Курс пройден')}</b><span class="mut">+${usd(CB)} ${tx('на балансе')}</span></span></button>`;
- return `<section class="card crs"><div class="row between"><h2>${tx(f?'Видеоуроки':'Уроки')}${f?'':` <span class="cbon">+${usd(CB)}</span>`}</h2><span class="tag ${dn?'y':'k'}">${dn}/5</span></div>
+ return `<section class="card crs"><div class="row between"><h2>${tx(f?'Видеоуроки':'Курс новичка')}${f?'':` <span class="cbon">+${usd(CB)}</span>`}</h2><span class="tag ${dn?'y':'k'}">${dn}/5</span></div>
  <div class="crow">${TUT.map(x=>`<button class="cst ${tdone(x.n)?'d':''} ${topen(x.n)?'':'lk'}" data-tnum="${x.n}"><span class="cimg"><img src="${tsrc(x.n,'jpg')}" alt="" loading="lazy"><em>${tdur(x.n)}</em><span class="cpl">${tmark(x.n)}</span></span><small>${tx('Урок')} ${x.n}</small><b>${tx(x.t)}</b></button>`).join('')}</div></section>`}
 const tcard=(n,t)=>{const x=TUT[n-1],d=tdone(n);return `<button class="tcard ${d?'d':''}" data-tnum="${n}"><span class="tci"><img src="${tsrc(n,'jpg')}" alt="" loading="lazy"><span class="cpl">${tmark(n)}</span></span><span class="tct"><small>${tx('Урок')} ${n} · ${tdur(n)}${d?' · ✓':''}</small><b>${tx(t||x.t)}</b><span class="mut">${tx(x.d)}</span></span></button>`};
 const tchip=(n,t)=>`<button class="tchip" data-tnum="${n}"><span class="cpl">${tmark(n)}</span><span>${tx(t)}</span><em>${tdur(n)}</em></button>`;
