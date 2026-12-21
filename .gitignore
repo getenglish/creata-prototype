@@ -1,0 +1,6 @@
+.env*
+.vercel/
+.DS_Store
+v*-index.html
+v*-data.js
+raw-img/
