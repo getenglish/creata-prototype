@@ -1825,6 +1825,8 @@ html.dark body.chatfs .tgin input{background:rgba(255,255,255,.08)}
 .homew .w3f{margin-top:auto}
 .homew>.tcard{min-width:0}
 @media(max-width:959px){.homew>.tcard{grid-column:1/-1}.wft b,.hmain b{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.25}.wfz .wfd small{font-size:12px}.wch{display:none}.homew .htile{min-height:132px;padding:16px!important}.homew .htile>b.stv{font-size:26px}.homew .stn{font-size:13px;white-space:normal}.homew .stn b{font-size:13px}}
+
+#intro.out{animation:dissolve .6s cubic-bezier(.4,0,.2,1) forwards}
 </style>
 </head>
 <body>
@@ -2916,8 +2918,9 @@ function intro(){
  if(matchMedia('(prefers-reduced-motion: reduce)').matches){el.remove();bStart();return}
  el.style.display='';el.classList.remove('out');
  const fresh=el.cloneNode(true);el.replaceWith(fresh);
- let done=false;const end=()=>{if(done)return;done=true;fresh.classList.add('out');setTimeout(()=>{fresh.style.display='none';bStart()},900)};
- fresh.addEventListener('click',end);setTimeout(end,4700);
+ const SP=1.35;fresh.getAnimations?.({subtree:true}).forEach(a=>a.playbackRate=SP);
+ let done=false;const end=()=>{if(done)return;done=true;fresh.classList.add('out');setTimeout(()=>{fresh.style.display='none';bStart()},600)};
+ fresh.addEventListener('click',end);setTimeout(end,Math.round(4700/SP));
  const k=e=>{if(!done&&(e.key=='Escape'||e.key==' '||e.key=='Enter')){e.preventDefault();end()}};addEventListener('keydown',k,{once:true});
 }
 let cdT;
@@ -3104,7 +3107,7 @@ document.addEventListener('pointermove',e=>{
  if(c){const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(800px) rotateX(${(-y*9).toFixed(2)}deg) rotateY(${(x*11).toFixed(2)}deg) translateY(-4px)`}
 },{passive:true});
 render();
-(()=>{let seen=null;try{seen=localStorage.getItem('cr3-intro')}catch(e){}if(seen){const el=$('#intro');if(el)el.style.display='none';bStart()}else{try{localStorage.setItem('cr3-intro','1')}catch(e){}intro()}})();
+intro();
 if(!S.me)startOnb();
 }
 </script>
